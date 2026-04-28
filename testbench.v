@@ -1,4 +1,4 @@
-`timescale 1ns / 1ps
+`timescale 1ns/1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Company: Penn State
 // Engineer: Imad Shaikh
@@ -56,6 +56,11 @@ module testbench();
     // Declare a reg for the clock signal
     // Hint: reg clk;
     reg clk;
+    wire [31:0] pc_out;
+    wire [31:0] dinstOut_out;
+    wire [31:0] wbData_out;
+    wire [4:0] wdestReg_out;
+    wire wwreg_out;
     
     //--------------------------------------------------------------------------
     // Device Under Test (DUT) Instantiation
@@ -63,7 +68,12 @@ module testbench();
     // Instantiate the datapath module
     // Hint: The datapath only has clk as input
     Datapath dut(
-        .clk(clk)
+        .clk(clk),
+        .pc_out(pc_out),
+        .dinstOut_out(dinstOut_out),
+        .wbData_out(wbData_out),
+        .wdestReg_out(wdestReg_out),
+        .wwreg_out(wwreg_out)
     );
     
     

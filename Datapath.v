@@ -33,7 +33,12 @@
 //==============================================================================
 
 module Datapath(
-    input clk
+    input clk,
+    output [31:0] pc_out,
+    output [31:0] dinstOut_out,
+    output [31:0] wbData_out,
+    output [4:0] wdestReg_out,
+    output wwreg_out
 );
 
     // Declare wires for IF stage
@@ -238,6 +243,12 @@ module Datapath(
         .wm2reg(wm2reg),
         .wbData(wbData)
     );
+
+    assign pc_out       = pc;
+    assign dinstOut_out = dinstOut;
+    assign wbData_out   = wbData;
+    assign wdestReg_out = wdestReg;
+    assign wwreg_out    = wwreg;
 
 endmodule
 
